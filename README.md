@@ -125,7 +125,14 @@ BITGET_PASSPHRASE=
 BITGET_TIMEOUT_MS=10000
 BITGET_BASE_URL=https://api.bitget.com
 NEXT_PUBLIC_APP_URL=http://localhost:43123
+
+# Optional Aomi embed. Leave empty for public guest mode on Base.
+NEXT_PUBLIC_AOMI_BASE_URL=
+NEXT_PUBLIC_AOMI_AGENT=
+NEXT_PUBLIC_AOMI_API_KEY=
 ```
+
+Ask Aomi is a guest chat inside the desk. It talks to `https://aomi.chat` as `aomi/main` until those values are set. A wallet is not required to send a message; the Aomi sidebar connects one only when a Base transaction needs a signature.
 
 ---
 

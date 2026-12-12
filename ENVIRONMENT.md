@@ -34,6 +34,9 @@ The app will start on [http://localhost:43123](http://localhost:43123).
 | `BITGET_API_KEY` | Optional | `""` | Bitget API key (server-side only; needed only for whitelist-gated Reality depth) |
 | `BITGET_API_SECRET` | Optional | `""` | Bitget API secret (server-side only) |
 | `BITGET_PASSPHRASE` | Optional | `""` | Bitget API passphrase (server-side only) |
+| `NEXT_PUBLIC_AOMI_BASE_URL` | Optional | `https://aomi.chat` | Aomi API origin. Leave empty for public guest mode. |
+| `NEXT_PUBLIC_AOMI_AGENT` | Optional | `aomi/main` | Agent id (`publisher/name`). Leave empty for Aomi’s public agent. |
+| `NEXT_PUBLIC_AOMI_API_KEY` | Optional | `""` | Private-agent key. Leave empty for public guest mode. Never required to start a chat. |
 
 ## Feature Matrix by Credential Level
 
@@ -54,6 +57,7 @@ The app will start on [http://localhost:43123](http://localhost:43123).
 | **Multi-Symbol Comparison Desk & Export** | **Full** | **Full** | **Full** |
 | **Reality 40-level Book Depth** | Unavailable | Unavailable | Whitelist-gated by Bitget BD |
 | **Reality Platform Fills** | Unavailable | Unavailable | Whitelist-gated by Bitget BD |
+| **Ask Aomi (Base guest chat)** | **Full** | **Full** | **Full** |
 
 ## Security & Trust Safeguards
 

@@ -12,6 +12,7 @@
     "verify:bitget": "tsx scripts/verify-bitget.ts"
   },
   "dependencies": {
+    "@aomi-labs/widget": "6.0.2",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^1.47.0",
@@ -19,6 +20,7 @@
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "tailwind-merge": "^3.7.0",
+    "viem": "2.58.13",
     "zod": "^4.6.5"
   },
   "devDependencies": {
