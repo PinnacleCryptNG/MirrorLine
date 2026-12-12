@@ -19,6 +19,10 @@ function delay(ms: number, signal: AbortSignal): Promise<void> {
   });
 }
 
+export function countMatchingMessages(texts: readonly string[], snippet: string): number {
+  return texts.reduce((count, text) => count + (text.includes(snippet) ? 1 : 0), 0);
+}
+
 function writeComposer(editor: HTMLElement, text: string) {
   editor.focus();
   const selection = window.getSelection();
@@ -43,15 +47,18 @@ export async function deliverAomiPrompt(text: string, signal: AbortSignal): Prom
   const deadline = Date.now() + 25_000;
   const snippet = text.slice(0, 48);
   let drafted = false;
+  let baseline: number | null = null;
 
   while (Date.now() < deadline) {
     if (signal.aborted) throw new DOMException("Aborted", "AbortError");
 
     const root = document.querySelector("[data-ask-aomi-chat]");
-    const sent = [...(root?.querySelectorAll("[data-testid='aomi-user-message']") ?? [])].some((node) =>
-      (node.textContent ?? "").includes(snippet),
+    const texts = [...(root?.querySelectorAll("[data-testid='aomi-user-message']") ?? [])].map(
+      (node) => node.textContent ?? "",
     );
-    if (sent) return "sent";
+    const matches = countMatchingMessages(texts, snippet);
+    if (root && baseline === null) baseline = matches;
+    if (baseline !== null && matches > baseline) return "sent";
 
     const editor = root?.querySelector<HTMLElement>(COMPOSER_INPUT);
     const ready = editor && editor.getAttribute("contenteditable") !== "false";
