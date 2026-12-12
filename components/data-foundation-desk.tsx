@@ -9,6 +9,7 @@ import { InterpretationChallengePanel } from "@/components/interpretation-challe
 import { InvestigationReportPanel } from "@/components/investigation-report-panel";
 import { MultiSymbolComparisonPanel } from "@/components/multi-symbol-comparison-panel";
 import { HowMirrorlineWorksModal } from "@/components/how-mirrorline-works-modal";
+import { AskAomiPanel } from "@/components/ask-aomi-panel";
 import { buildEvidencePack } from "@/lib/evidence/pack";
 import { buildInvestigationBrief } from "@/lib/brief/generate";
 import { DEMO_SCENARIO_LIST, getDemoScenario, SUPPORTED_DEMO_SYMBOLS } from "@/lib/fixtures";
@@ -272,6 +273,14 @@ export function DataFoundationDesk({
 
         {/* Action Controls & Theme Toggle */}
         <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event("mirrorline-open-aomi"))}
+            className="rounded-lg border border-[var(--accent-border)] bg-[var(--accent-light)] px-3 py-2 text-xs font-medium text-[var(--accent-text)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-white"
+          >
+            Ask Aomi
+          </button>
+
           {/* Theme switcher */}
           <button
             type="button"
@@ -344,6 +353,8 @@ export function DataFoundationDesk({
           Free research tool. No buy/sell signals. No trade execution.
         </div>
       </div>
+
+      <AskAomiPanel theme={theme} />
 
       {/* 2. Workspace Symbol Input & Entry State Bar */}
       <section className="rounded-xl border border-[var(--border)] bg-[var(--bg-card)] p-4 shadow-sm">
